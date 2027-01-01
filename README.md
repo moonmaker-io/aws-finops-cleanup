@@ -22,7 +22,13 @@ Amazon SNS (Reporte JSON diario de recursos detectados)
 ```
 ## Decisiones Clave de Diseño
 
-Seguridad y Mínimo Privilegio: El rol IAM de la función Lambda únicamente cuenta con permisos de solo lectura sobre EC2 (ec2:DescribeVolumes, ec2:DescribeAddresses, ec2:DescribeInstances), publicación en su tópico SNS y escritura de logs básicos en CloudWatch.FinOps / Modo Seguro por Defecto (DRY_RUN=true): El escáner audita y reporta recursos sin detener ni eliminar nada accidentalmente durante pruebas o en cuentas productivas.Automatización Sin Servidores (Pay-per-Use): Utiliza AWS Lambda y EventBridge, evitando costos fijos de instancias dedicadas y manteniéndose dentro del nivel gratuito de AWS.Integración Continua (CI) Automatizada: GitHub Actions ejecuta terraform fmt -check, terraform init -backend=false y terraform validate en cada push y pull request hacia main. 
+Seguridad y Mínimo Privilegio: El rol IAM de la función Lambda únicamente cuenta con permisos de solo lectura sobre EC2 (ec2:DescribeVolumes, ec2:DescribeAddresses, ec2:DescribeInstances), publicación en su tópico SNS y escritura de logs básicos en CloudWatch.
+
+FinOps / Modo Seguro por Defecto (DRY_RUN=true): El escáner audita y reporta recursos sin detener ni eliminar nada accidentalmente durante pruebas o en cuentas productivas.
+
+Automatización Sin Servidores (Pay-per-Use): Utiliza AWS Lambda y EventBridge, evitando costos fijos de instancias dedicadas y manteniéndose dentro del nivel gratuito de AWS.
+
+Integración Continua (CI) Automatizada: GitHub Actions ejecuta terraform fmt -check, terraform init -backend=false y terraform validate en cada push y pull request hacia main.
 
 ## Estructura del Proyecto 
 ```
